@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PassForge Vault</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="topbar">
+    <div>
+        <p>Хранение и генерация паролей</p>
+        <h1>PassForge Vault</h1>
+    </div>
+    <div class="stats">
+        <span id="entryCount">0 записей</span>
+        <span>8082</span>
+    </div>
+</header>
+
+<main class="layout">
+    <section>
+        <div class="section-head">
+            <h2>Пароли</h2>
+            <select id="categoryFilter">
+                <option value="">Все категории</option>
+            </select>
+        </div>
+        <div id="entries" class="entries"></div>
+    </section>
+
+    <aside class="side">
+        <section class="panel">
+            <h2>Генератор</h2>
+            <label>
+                Длина
+                <input id="lengthInput" type="number" min="8" max="64" value="18">
+            </label>
+            <div class="checks">
+                <label><input id="upperInput" type="checkbox" checked> A-Z</label>
+                <label><input id="lowerInput" type="checkbox" checked> a-z</label>
+                <label><input id="digitsInput" type="checkbox" checked> 0-9</label>
+                <label><input id="symbolsInput" type="checkbox" checked> !@#</label>
+            </div>
+            <button id="generateButton" type="button">Сгенерировать</button>
+            <input id="generatedPassword" readonly placeholder="Здесь появится пароль">
+            <p id="strengthText" class="message"></p>
+        </section>
+
+        <section class="panel">
+            <h2>Новая запись</h2>
+            <form id="entryForm" class="form">
+                <input name="title" placeholder="Название, например GitHub" required>
+                <input name="websiteUrl" placeholder="Сайт">
+                <input name="login" placeholder="Логин" required>
+                <input name="password" placeholder="Пароль" required>
+                <select name="categoryId" id="categorySelect"></select>
+                <select name="vaultId" id="vaultSelect"></select>
+                <button type="submit">Сохранить</button>
+            </form>
+            <p id="message" class="message"></p>
+        </section>
+    </aside>
+</main>
+
+<script src="/app.js"></script>
+</body>
+</html>
